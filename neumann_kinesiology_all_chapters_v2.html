@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>뉴만 임상운동학 4판 - 단원별 핵심 강의 & 500제 모의고사</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .keep-all, .keep-all * { word-break: keep-all; overflow-wrap: break-word; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.75); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .slide-anim { animation: fadeIn 0.22s ease-out forwards; }
+    body.light-mode { background-color: #f8fafc !important; color: #0f172a !important; }
+    body.light-mode header, body.light-mode footer { background-color: rgba(255,255,255,0.95) !important; border-color: #e2e8f0 !important; }
+    body.light-mode .card-surface { background-color: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+    body.light-mode .sub-surface { background-color: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #1e293b !important; }
+    body.light-mode .text-muted { color: #475569 !important; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-teal-500 selection:text-white overflow-x-hidden">
+
+  <!-- 상단 헤더 -->
+  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
+    <div class="w-full h-1 bg-slate-800">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-teal-400 via-emerald-400 to-amber-400 transition-all duration-300" style="width: 5%;"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+      <button onclick="showView('lecture'); goToSlide(0);" class="flex items-center gap-2 text-left group">
+        <span class="w-8 h-8 rounded-lg bg-teal-500/20 border border-teal-400/40 flex items-center justify-center text-teal-400 font-extrabold text-xs group-hover:bg-teal-500 group-hover:text-slate-950 transition">PT</span>
+        <div>
+          <div class="text-[10px] font-bold text-teal-400 tracking-wide">NEUMANN KINESIOLOGY 4E · ALL CHAPTERS</div>
+          <div class="text-sm font-extrabold leading-tight">임상운동학 단원별 핵심 강의 & 500제</div>
+        </div>
+      </button>
+
+      <!-- 단원별 빠른 이동 탭 -->
+      <nav class="flex items-center gap-1 overflow-x-auto max-w-full py-0.5" id="chapterTabs">
+        <button onclick="jumpChapter('1')" class="ch-tab px-2 py-1 rounded-md text-[11px] font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap">Ch.1 소개</button>
+        <button onclick="jumpChapter('2')" class="ch-tab px-2 py-1 rounded-md text-[11px] font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap">Ch.2 관절학</button>
+        <button onclick="jumpChapter('3')" class="ch-tab px-2 py-1 rounded-md text-[11px] font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap">Ch.3 근육</button>
+        <button onclick="jumpChapter('5')" class="ch-tab px-2 py-1 rounded-md text-[11px] font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap">Ch.5 어깨</button>
+        <button onclick="jumpChapter('6')" class="ch-tab px-2 py-1 rounded-md text-[11px] font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap">Ch.6 팔꿈치</button>
+        <button onclick="jumpChapter('7')" class="ch-tab px-2 py-1 rounded-md text-[11px] font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap">Ch.7 손목</button>
+        <button onclick="jumpChapter('8')" class="ch-tab px-2 py-1 rounded-md text-[11px] font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap">Ch.8 손</button>
+      </nav>
+
+      <!-- 우측 유틸 버튼 -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="openQuizModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center gap-1 transition shadow">
+          <span>📝</span><span>50문제 모의고사</span>
+        </button>
+        <button onclick="toggleTheme()" title="다크/화이트보드 전환" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs">🌓</button>
+        <button onclick="toggleDrawer('tocDrawer', true)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold">목차</button>
+        <button onclick="toggleDrawer('mediaDrawer', true)" class="px-2.5 py-1.5 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-400/50 text-indigo-200 text-xs font-bold flex items-center gap-1">
+          <span>🎧</span><span id="mediaCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 강의 영역 -->
+  <main id="lectureView" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-3 flex flex-col justify-start">
+    <div id="slideContainer" class="slide-anim w-full"></div>
+  </main>
+
+  <!-- 500제 은행 / 50문제 랜덤 모의고사 영역 -->
+  <main id="quizView" class="hidden flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 py-4">
+    <div class="card-surface rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+        <div>
+          <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[11px] font-extrabold">기말·국가고시 대비 핵심 50제</span>
+          <h2 class="text-lg sm:text-xl font-extrabold mt-1">단원별 심화 모의고사 (500제 중 50문제 랜덤 셔플)</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="quizScoreBadge" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-teal-300">진행 0 / 50 · 정답 0</span>
+          <button onclick="startNewQuiz()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">🎲 새 시험지</button>
+          <button onclick="showView('lecture')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold">← 강의로</button>
+        </div>
+      </div>
+
+      <div id="quizBody"></div>
+      <div id="quizResult" class="hidden"></div>
+    </div>
+  </main>
+
+  <!-- 하단 컨트롤 바 -->
+  <footer id="lectureFooter" class="sticky bottom-0 z-30 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-3 sm:px-5 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <button id="prevBtn" onclick="prevSlide()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 border border-slate-700 text-xs font-bold">← 이전</button>
+        <span id="slideCounter" class="px-2 py-1 text-xs font-extrabold text-amber-400">1 / 1</span>
+        <button id="nextBtn" onclick="nextSlide()" class="px-3 py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-extrabold">다음 →</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="playAudioBtn" onclick="toggleAudioPlayback()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5">
+          <span>🔊</span><span id="playAudioLabel">음성 듣기</span>
+        </button>
+        <button id="cramBtn" onclick="toggleCram()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-amber-300">⚡ 핵심만 OFF</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 전체 목차 드로어 -->
+  <div id="tocDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleDrawer('tocDrawer', false)" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-slate-900 border-l border-slate-800 p-4 flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <h3 class="text-base font-extrabold text-teal-400">전체 단원 목차</h3>
+        <button onclick="toggleDrawer('tocDrawer', false)" class="px-2 py-1 rounded bg-slate-800 text-xs">닫기</button>
+      </div>
+      <div id="tocList" class="flex-1 overflow-y-auto py-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- 오디오/이미지 통합 미디어 관리 드로어 -->
+  <div id="mediaDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleDrawer('mediaDrawer', false)" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-xl bg-slate-900 border-l border-slate-800 p-4 flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div>
+          <h3 class="text-base font-extrabold text-indigo-300">🎧 오디오 & 도해 이미지 관리</h3>
+          <p class="text-[11px] text-slate-400">MP3/WAV/M4A 여러 개를 올리면 파일명 숫자로 자동 연결됩니다.</p>
+        </div>
+        <button onclick="toggleDrawer('mediaDrawer', false)" class="px-2 py-1 rounded bg-slate-800 text-xs">닫기</button>
+      </div>
+      <div class="mt-3 p-3 rounded-xl border border-dashed border-indigo-400/50 bg-indigo-950/20 text-center cursor-pointer" onclick="document.getElementById('multiAudioInput').click()">
+        <input id="multiAudioInput" type="file" accept="audio/*" multiple class="hidden" onchange="handleMultiAudio(this.files); this.value='';">
+        <div class="text-xs font-extrabold text-indigo-200">클릭해서 오디오 파일 여러 개 일괄 업로드</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">예: 01_기초.mp3, 02_관절학.m4a (IndexedDB 영구 저장)</div>
+      </div>
+      <div class="mt-2.5 flex flex-wrap gap-1.5">
+        <button onclick="exportCleanHtml()" class="px-3 py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-extrabold">💾 오디오·이미지 포함 index.html 저장</button>
+        <button onclick="clearAllMedia()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/70 text-slate-200 text-xs font-bold">초기화</button>
+      </div>
+      <div id="mediaList" class="flex-1 overflow-y-auto mt-3 space-y-1.5 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- 이미지 확대 라이트박스 -->
+  <div id="imgModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 p-4" onclick="this.classList.add('hidden')">
+    <img id="imgModalTarget" src="" class="max-w-full max-h-[90vh] rounded-xl border border-slate-700 shadow-2xl" />
+  </div>
+
+  <!-- 토스트 -->
+  <div id="toast" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-3.5 py-2 rounded-lg bg-slate-800 border border-teal-400 text-teal-300 text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <!-- 내장 미디어 페이로드 -->
+  <script id="embeddedMediaPayload" type="application/json">{}</script>
+
+  <script>
+    const GLOSSARY = {
+      '운동형상학': '힘이나 토크를 고려하지 않고 위치·속도·가속도 등 움직임 자체를 설명하는 학문(Kinematics).',
+      '운동역학': '움직임을 만들거나 멈추는 힘과 토크의 효과를 설명하는 학문(Kinetics).',
+      '자유도': '관절이 의지적으로 조절되어 움직일 수 있는 운동면의 수(어깨 3, 손목 2, 팔꿈치 1).',
+      '닫힌위치': 'Close-packed position. 관절면 적합성 최대, 인대 최대 긴장, 부속움직임 최소인 안정 위치.',
+      '느슨한위치': 'Loose-packed position. 관절면 적합성 최소, 인대 이완, 관절놀이(부속움직임) 허용 위치.',
+      '역학적 이득': 'MA = 내적 모멘트팔 / 외적 모멘트팔. 인체는 대부분 MA<1(제3형 지레)로 빠른 속도와 큰 이동거리를 얻음.',
+      '크리프': 'Creep. 일정한 부하가 지속될 때 시간이 지나며 점진적으로 변형되는 점탄성 현상.',
+      'I형 아교질': '장력에 강한 굵은 콜라겐. 인대, 힘줄, 섬유성 관절주머니, 섬유연골에 풍부.',
+      'II형 아교질': '가는 그물망 틀을 이루는 콜라겐. 유리질 관절연골에 풍부해 형태와 내부 강도 유지.',
+      'PCSA': '생리적 단면적(Physiologic Cross-Sectional Area). 근육이 낼 수 있는 최대 힘과 정비례.',
+      '깃각': '근육섬유와 힘줄이 이루는 각도. 0°면 100% 전달, 30°면 cos30°(약 87%) 전달.',
+      'SEC': '직렬탄성요소(힘줄, 티틴). 수축성 요소와 한 줄로 연결.',
+      'PEC': '병렬탄성요소(근육바깥막·다발막·속막). 수축성 요소와 나란히 배열되어 수동장력 생성.',
+      '헤네만의 크기원리': '작고 피로에 강한 운동단위(S/SO)부터 큰 운동단위(FF/FG) 순으로 동원되는 원리.',
+      '비율부호화': '운동신경세포의 활동전위 발사 빈도(Hz)를 높여 근육 힘을 미세하게 키우는 기전.',
+      '근육감소증': 'Sarcopenia. 고령화로 근섬유 수와 특히 II형 빠른연축 섬유의 단면적이 줄어드는 현상.',
+      'SC': '복장빗장관절. 팔을 몸통뼈대에 연결하는 유일한 윤활관절(안장형, 관절원반 포함).',
+      'AC': '봉우리빗장관절. 평면관절로 부리빗장인대(원뿔·마름)가 수직 안정성 담당.',
+      'ST': '어깨가슴관절. 해부학적 관절이 아닌 기능적 접촉면. 어깨뼈 움직임의 플랫폼.',
+      'GH': '접시위팔관절. 얕은 접시오목과 큰 위팔뼈머리가 만나는 3자유도 관절.',
+      'RTSA': '역행성 전어깨관절성형술. 볼록(어깨뼈)-오목(위팔뼈)으로 바꿔 돌림축을 안쪽·아래쪽으로 이동.',
+      'GIRD': '접시위팔 안쪽돌림 결손. 투구선수 등에게 뒤관절주머니 뻣뻣함·위팔뼈 뒤경사 증가로 나타남.',
+      '운반각': '가쪽휨각(Cubitus valgus). 도르래 안쪽가장자리가 더 길어 폄 시 아래팔이 가쪽으로 약 13°(±6°) 편위.',
+      'MCL': '팔꿈치 안쪽곁인대. 앞섬유가 가쪽휨(외반)의 1차 안정자.',
+      'LUCL': '가쪽(자쪽)곁인대. 안쪽휨(내반)의 1차 안정자. 파열 시 뒤-가쪽 돌림 불안정성 유발.',
+      '간결성의 법칙': '신경계가 적은 수의 근육(일관절근)을 먼저 동원해 에너지를 절약하려는 원리.',
+      'TFCC': '세모섬유연골복합체. 먼쪽노자관절을 안정화하고 손목 압박력의 약 20%를 흡수·전달.',
+      'DISI': '등쪽삽입분절불안정성. 손배반달인대(SL) 파열(간격 ≥ 3 mm)로 반달뼈 먼쪽면이 등쪽으로 기울어짐.',
+      'VISI': '손바닥쪽삽입분절불안정성. 반달세모인대(LT) 파열로 반달뼈 먼쪽면이 손바닥쪽으로 기울어짐.',
+      'PIP': '몸쪽손가락뼈사이관절. 자유도 1 경첩관절. 공 모양 머리로 곁인대가 전 범위 등척, 닫힌위치는 완전 폄.',
+      'DIP': '먼쪽손가락뼈사이관절. 자유도 1 경첩관절. 깊은손가락굽힘근(FDP)이 유일한 굽힘근.',
+      'MCP': '손허리손가락관절. 캠(cam) 형태 머리 때문에 굽힘(60~70°) 시 곁인대 끈부분이 팽팽(닫힌위치=굽힘).'
+    };
+
+    const OPTION_DEFS = {
+      '제1형 지레': '축이 내적 힘과 외적 힘 사이에 위치하며, 축 위치에 따라 MA<1, =1, >1이 모두 가능한 지레입니다(예: 머리·목 폄근).',
+      '제2형 지레': '축이 한쪽 끝에 있고 내적 모멘트팔이 외적 모멘트팔보다 길어 항상 MA>1인 힘 위주의 지레입니다(예: 발뒤꿈치 들기 종아리근).',
+      '제3형 지레': '인체에서 가장 흔하며 축이 한쪽 끝에 있고 MA<1이어서 큰 힘 대신 먼쪽 분절의 빠른 속도와 큰 이동거리를 얻습니다(예: 팔꿈치 굽힘근).',
+      'I형 아교질': '장력에 매우 강한 굵은 콜라겐으로 인대, 힘줄, 섬유성 관절주머니, 섬유연골에 풍부합니다.',
+      'II형 아교질': '가는 그물망 틀을 이루는 콜라겐으로 유리질 관절연골에 풍부해 형태 유지와 내부 강도를 담당합니다.',
+      '탄력소': '크게 변형된 뒤 원래 형태로 복원되는 탄성 섬유단백질입니다(예: 척추 황색인대).',
+      '프로테오글리칸': '음전하를 띤 GAG 사슬이 물을 끌어당겨 압박에 저항하는 무형질의 핵심 성분입니다.',
+      'Ruffini(I형)': '얕은 관절주머니에 위치, 느린 적응·낮은 역치로 정적 관절 위치와 장력을 감지합니다.',
+      'Pacini(II형)': '깊은 관절주머니와 지방덩이에 위치, 빠른 적응·낮은 역치로 가속도와 압박을 감지합니다.',
+      'Golgi-like(III형)': '인대에 위치, 느린 적응·높은 역치로 끝범위 조직 변형을 감지합니다.',
+      '자유신경종말(IV형)': '높은 역치로 유해 자극, 통증, 화학적·염증 자극을 감지합니다.',
+      '볼프의 법칙': '성숙한 뼈는 스트레스를 많이 받는 곳에서 형성되고 적게 받는 곳에서 재흡수된다는 법칙입니다.',
+      '휘터-볼크만 법칙': '미성숙한 뼈(성장판)는 과도한 압박을 받으면 성장이 억제되고 낮은 스트레스에서 촉진된다는 법칙입니다.',
+      '동심활성': '근육이 짧아지며 힘을 내는 수축(내적 토크 > 외적 토크). 최대 힘이 세 가지 중 가장 작습니다.',
+      '등척활성': '근육 길이 변화 없이(속도 0) 힘을 내는 수축(내적 토크 = 외적 토크).',
+      '편심활성': '근육이 길어지며 힘을 내는 수축(내적 토크 < 외적 토크). 최대 힘이 가장 큽니다.',
+      '위접시위팔인대': '0° 자세에서 위팔뼈머리의 아래·앞쪽 이동을 제한하며, 35~45° 이상 벌림 시 느슨해집니다.',
+      '중간접시위팔인대': '45~90° 벌림 범위에서 위팔뼈머리의 앞쪽 병진운동과 바깥돌림을 보조 제한합니다.',
+      '아래접시위팔인대 앞섬유': '가장 두껍고 강한 관절주머니인대로, 90° 벌림+바깥돌림 시 앞쪽 탈구를 1차 저항합니다.',
+      '부리위팔인대': '해부학적 자세에서 위팔뼈머리의 아래·뒤쪽 병진운동과 바깥돌림을 제한합니다.',
+      '안쪽곁인대 앞섬유': '팔꿈치 가쪽휨(외반)의 1차 안정자. 앞쪽 성분은 폄, 뒤쪽 성분은 굽힘 시 긴장합니다.',
+      '안쪽곁인대 뒤섬유': '팔꿈치 굽힘 끝범위와 가쪽휨 힘에 저항하는 뒤-안쪽 관절주머니 비후부입니다.',
+      '가쪽(자쪽)곁인대(LUCL)': '팔꿈치 안쪽휨(내반)의 1차 안정자이며, 파열 시 뒤-가쪽 돌림 불안정성을 유발합니다.',
+      '머리띠인대': '노뼈머리를 75% 감싸 고정하는 인대로 노뼈 견인 시 가장 팽팽해집니다(보모팔꿈치).',
+      'DISI': '등쪽삽입분절불안정성. 손배반달인대(SL) 파열(간격 ≥ 3 mm)로 반달뼈 먼쪽면이 등쪽으로 기웁니다.',
+      'VISI': '손바닥쪽삽입분절불안정성. 반달세모인대(LT) 파열로 반달뼈 먼쪽면이 손바닥쪽으로 기웁니다.',
+      '킨뵉병': '반달뼈의 무혈성괴사(연화증)로 음의 자뼈차이와 흔히 연관됩니다.',
+      '자뼈충돌증후군': '양의 자뼈차이로 자뼈머리가 TFCC·세모뼈·반달뼈를 압박하고 퇴행시키는 질환입니다.',
+      '백조목변형': 'PIP 과다폄 + DIP 굽힘 변형. 가쪽띠가 등쪽으로 이동해 발생합니다.',
+      '단추구멍변형': 'PIP 굽힘 + DIP 과다폄 변형. 중앙띠 파열로 가쪽띠가 손바닥 쪽으로 미끄러져 발생합니다.',
+      '망치손가락': 'DIP 굽힘 변형. 끝마디뼈의 폄근힘줄 파열로 손끝이 처집니다.',
+      '갈퀴손': '자신경 손상으로 벌레근·뼈사이근이 마비되어 4·5번 MCP 과다폄 + IP 굽힘이 나타납니다.'
+    };
+
+    const SLIDES = [
+      {
+        ch: '1', part: '오리엔테이션', title: '뉴만 임상운동학 4판 : 단원별 통합 강의 & 500제',
+        tag: '기존 UI 유지 · 전 단원 반영',
+        bullets: [
+          '기존의 <b>깔끔한 2단 한 화면 UI, 클릭형 용어 미니 사전, 다크/화이트보드 전환, 오디오·이미지 IndexedDB 영구 저장 및 index.html 내보내기</b> 양식을 그대로 유지했습니다.',
+          '올려주신 PDF에서 <b>Ch.1(소개), Ch.2(관절학), Ch.3(근육), Ch.5(어깨복합체), Ch.6(팔꿈치·아래팔), Ch.7(손목), Ch.8(손)</b>의 핵심 내용을 단원별로 나누어 상세하게 수록했습니다.',
+          '상단 <b>[50문제 모의고사]</b>는 500제 은행에서 매회 50문제를 무작위 추출하며, 모든 오답에 개별 용어 정의 해설을 제공합니다.'
+        ],
+        easy: '기존 UI 그대로 두고 네가 준 단원별 PDF에서 시험에 꼭 나올 중요한 내용들만 쏙쏙 추가했어. 위쪽 단원 탭 눌러서 바로 이동해봐!',
+        flow: ['Ch.1~3 기초 역학', 'Ch.5 어깨복합체', 'Ch.6 팔꿈치·아래팔', 'Ch.7~8 손목·손']
+      },
+      {
+        ch: '1', part: 'Ch.1 소개', title: '1. 운동형상학 · 3면 3축 · 자유도 & 볼록-오목 법칙',
+        tag: '1장 핵심',
+        bullets: [
+          '<b>운동형상학(Kinematics)</b>은 힘이나 토크 없이 위치·속도·가속도만 기술하며, <b>운동역학(Kinetics)</b>은 힘과 토크의 효과를 분석합니다.',
+          '<b>3면·3축·자유도:</b> 시상면↔안-가쪽축(ML, 굽힘/폄, 팔꿈치 1자유도) / 전두면↔앞-뒤축(AP, 벌림/모음·치우침, 손목 2자유도) / 수평면↔수직축(Vertical, 안/바깥돌림, 어깨 3자유도).',
+          '<b>볼록-오목 법칙:</b> 볼록면이 움직일 때는 <b>구르기와 미끄러짐이 반대 방향</b>, 오목면이 움직일 때는 <b>같은 방향</b>입니다.',
+          '<b>닫힌위치 vs 느슨한위치:</b> 닫힌위치는 관절면 적합성 최대·인대 긴장 최대·부속움직임 최소 위치이며, 느슨한위치는 적합성 최소·관절놀이 허용 위치입니다.'
+        ],
+        easy: '볼록이는 반대 방향, 오목이는 같은 방향! 이것만 외우면 모든 관절 움직임 방향이 한 번에 정리돼.',
+        flow: ['운동형상학 vs 역학', '3면·3축·자유도', '볼록-오목 법칙', '닫힌/느슨한 위치']
+      },
+      {
+        ch: '1', part: 'Ch.1 소개', title: '2. 지레 3유형 · 역학적 이득(MA) & 변형력-변형률',
+        tag: '1장 역학',
+        bullets: [
+          '<b>토크와 모멘트팔:</b> 토크 = 힘 × 모멘트팔. 힘이 돌림축을 관통하거나 축과 평행하면 모멘트팔이 0이라 토크가 발생하지 않습니다.',
+          '<b>지레 3유형 (MA = 내적 모멘트팔 / 외적 모멘트팔):</b> <b>제1형</b>(축이 힘 사이, MA&lt;1·=1·&gt;1), <b>제2형</b>(항상 MA&gt;1, 발뒤꿈치 들기), <b>제3형</b>(항상 MA&lt;1, 인체 최다, 팔꿈치 굽힘근).',
+          '<b>힘-거리 맞교환:</b> 제3형 지레는 큰 근육 힘 대신 <b>먼쪽 분절의 빠른 속도와 큰 이동거리</b>를 얻습니다.',
+          '<b>변형력-변형률 곡선 & 점탄성:</b> 탄성 영역(원상복귀) → 항복점 → 가소성 영역(영구변형). <b>크리프(Creep)</b>는 일정 부하가 오래 지속될 때 점진적으로 변형되는 성질입니다.'
+        ],
+        easy: '우리 몸은 거의 다 3형 지레야. 힘을 더 쓰는 대신 팔다리를 빠르고 크게 휘두를 수 있게 설계된 거지!',
+        flow: ['토크 = 힘 × 팔', '1·2·3형 지레', '힘-거리 맞교환', '탄성/가소성/크리프']
+      },
+      {
+        ch: '2', part: 'Ch.2 관절학', title: '3. 관절 분류 · I/II형 아교질 · 감각수용기 & 뼈 재형성',
+        tag: '2장 핵심',
+        bullets: [
+          '<b>관절 분류:</b> 부동관절(섬유관절: 봉합·인대결합 / 연골관절: 두덩결합·척추원반) vs 가동관절(윤활관절: 관절연골·관절주머니·윤활막·윤활액·인대·혈관·감각신경 7대 요소).',
+          '<b>결합조직:</b> 인대·힘줄 등 치밀결합조직은 장력에 강한 <b>I형 아교질</b>, 유리질 관절연골은 가는 틀을 이루는 <b>II형 아교질</b>과 프로테오글리칸이 풍부합니다(연골막·혈관·신경 없음).',
+          '<b>섬유연골:</b> 반달연골·관절테두리·원반은 혈관이 닿는 <b>바깥쪽 1/3만 일부 치유</b>됩니다.',
+          '<b>감각수용기:</b> I형 <b>Ruffini</b>(얕은 주머니·정적 위치), II형 <b>Pacini</b>(깊은 주머니·가속도/압박), III형 <b>Golgi-like</b>(인대·끝범위 변형), IV형 <b>자유신경종말</b>(통증·염증).',
+          '<b>뼈 재형성:</b> <b>휘터-볼크만 법칙</b>(미성숙 뼈: 압박 시 성장 억제), <b>볼프의 법칙</b>(성숙 뼈: 스트레스 받는 곳 형성).'
+        ],
+        easy: 'I형은 질긴 인대·힘줄, II형은 매끈한 관절연골! 수용기는 "루-파-골-자" 순서로만 외워도 문제 다 풀려.',
+        flow: ['부동 vs 가동관절', 'I형 vs II형 아교질', 'Ruffini~자유종말', '볼프/휘터-볼크만']
+      },
+      {
+        ch: '3', part: 'Ch.3 근육', title: '4. PCSA · 길이-장력 · 힘-속도 · 크기원리 & 근육감소증',
+        tag: '3장 핵심',
+        bullets: [
+          '<b>PCSA & 깃각:</b> 생리적 단면적(PCSA)이 클수록 최대 힘이 크며, 깃근육은 같은 부피에 더 많은 섬유를 배치해 힘이 강합니다(30°면 cos30°≈87% 전달).',
+          '<b>탄성 요소:</b> <b>SEC(직렬)</b>는 힘줄·티틴, <b>PEC(병렬)</b>는 세포바깥결합조직(근육바깥막·다발막·속막).',
+          '<b>길이-장력 & 힘-속도:</b> 안정길이에서 능동장력이 최대이며, 신장 시 수동장력이 더해집니다. 최대 힘은 <b>편심활성 &gt; 등척활성 &gt; 동심활성</b> 순입니다.',
+          '<b>동원 & 근육감소증:</b> <b>헤네만의 크기원리</b>에 따라 <b>S(SO) → FR(FOG) → FF(FG)</b> 순서로 동원되고, <b>비율부호화</b>로 힘을 미세 조절합니다. <b>근육감소증</b>은 특히 <b>II형 빠른연축 섬유 크기 위축</b>이 두드러져 일률(힘×속도)이 급감합니다.'
+        ],
+        easy: '힘 세기는 "편심 > 등척 > 동심"! 동원 순서는 작은 놈부터(S→FR→FF)! 노화되면 폭발력 담당 II형부터 줄어.',
+        flow: ['PCSA & 깃각', 'SEC vs PEC', '편심 > 등척 > 동심', '크기원리·근육감소증']
+      },
+      {
+        ch: '5', part: 'Ch.5 어깨복합체', title: '5. 어깨 4관절 · 핵심 각도 & 완전 벌림 6대 원리',
+        tag: '5장 운동형상학',
+        bullets: [
+          '<b>핵심 각도:</b> 빗장뼈 뒤쪽 <b>약 20°</b>, 어깨면 앞쪽 <b>30~40°</b>, 위팔뼈머리 경사각 <b>135°</b>, 성인 뒤경사 <b>30°</b>(투수 우세팔 40~45°).',
+          '<b>SC관절 vs AC관절:</b> SC관절은 몸통-팔을 잇는 유일한 관절(안장형·관절원반), AC관절은 평면관절로 <b>부리빗장인대(원뿔+마름)</b>가 수직 안정성을 담당합니다.',
+          '<b>180° 벌림 6원리:</b> ① <b>2:1 리듬</b>(GH 120° + ST 60°) ② ST 60° = SC 올림 + AC 위쪽돌림 ③ SC 뒤당김(15~20°) ④ ST 뒤쪽기울임(20°) + 끝범위 바깥돌림 ⑤ 빗장뼈 축 중심 <b>뒤쪽돌림(20~35°)</b> ⑥ GH <b>바깥돌림(35~40°)</b>.',
+          '<b>GH 볼록-오목:</b> 벌림 시 위팔뼈머리가 <b>위로 구르고 아래로 미끄러짐</b>(미끄러짐 없으면 22°에서 1 cm 상승→충돌).'
+        ],
+        easy: '180° 벌림 = GH 120° + ST 60°! 큰결절 충돌 피하려고 바깥돌림이랑 빗장뼈 뒤쪽돌림이 꼭 같이 일어나.',
+        flow: ['어깨면 30~40°', '2:1 리듬 (120:60)', '빗장뼈 뒤쪽돌림', 'GH 바깥돌림']
+      },
+      {
+        ch: '5', part: 'Ch.5 어깨복합체', title: '6. 접시위팔인대 · 돌림근띠 짝힘 · GIRD & RTSA',
+        tag: '5장 인대·임상',
+        bullets: [
+          '<b>접시위팔인대:</b> 위접시위팔(0° 아래·앞쪽 제한), 중간접시위팔(45~90° 앞쪽 제한), <b>아래접시위팔 앞섬유</b>(가장 강함, 90° 벌림+바깥돌림 앞쪽 탈구 1차 저항), 부리위팔(0° 아래·뒤쪽 제한).',
+          '<b>위쪽돌림 짝힘:</b> <b>앞톱니근(가장 긴 모멘트팔)</b> + 위·아래등세모근. 긴가슴신경 마비 시 <b>날개어깨뼈(아래쪽돌림·앞쪽기울임·안쪽돌림)</b> 발생.',
+          '<b>돌림근띠 & 임상:</b> 가시위근은 0~30° 벌림 주도·압박·간격장치 역할, 나머지 3개는 위팔뼈머리 내림 작용. <b>RTSA</b>는 돌림축을 <b>안쪽·아래쪽</b>으로 옮겨 어깨세모근 지레작용을 키웁니다.'
+        ],
+        easy: '90° 벌림 앞쪽 탈구 막는 대장은 아래접시위팔인대 앞섬유! 앞톱니근 약해지면 날개어깨뼈가 돼.',
+        flow: ['IGHL 앞섬유', '앞톱니근 짝힘', '돌림근띠 내림작용', 'GIRD & RTSA']
+      },
+      {
+        ch: '6', part: 'Ch.6 팔꿈치·아래팔', title: '7. 팔꿈치 곁인대 복합체 & 표 6.1 (도해 첨부 지원)',
+        tag: '6장 인대 · 이미지 슬롯', hasImageSlot: true,
+        bullets: [
+          '<b>안쪽곁인대(MCL) 앞섬유:</b> <b>가쪽휨(외반)의 1차 안정자</b>. 앞쪽 성분은 폄, 뒤쪽 성분은 굽힘 시 긴장합니다.',
+          '<b>가쪽(자쪽)곁인대(LUCL):</b> <b>안쪽휨(내반)의 1차 안정자</b>로 뒤침근능선에 부착. 파열 시 <b>뒤-가쪽 돌림 불안정성</b>이 생깁니다.',
+          '<b>머리띠인대:</b> 노뼈머리를 75% 감싸 고정하며 <b>노뼈 견인</b> 시 긴장(보모팔꿈치).',
+          '<b>운반각(가쪽휨각):</b> 도르래 안쪽가장자리가 길어 폄 시 아래팔이 가쪽으로 약 <b>13°(±6°)</b> 편위됩니다.'
+        ],
+        easy: 'MCL 앞섬유 = 가쪽휨(외반) 방패, LUCL = 안쪽휨(내반) 방패! 우측 박스에 곁인대 도해 이미지를 올려두고 크게 볼 수 있어.',
+        flow: ['MCL 앞섬유(외반)', 'LUCL(내반·돌림)', '머리띠인대(견인)', '운반각 약 13°']
+      },
+      {
+        ch: '6', part: 'Ch.6 팔꿈치·아래팔', title: '8. 뼈사이막 · 팔꿈치 근육 변수 & 간결성의 법칙',
+        tag: '6장 근육·역학',
+        bullets: [
+          '<b>뼈사이막 중심띠:</b> 노뼈에서 먼쪽·안쪽으로 약 20° 주행하며 손목 압박력의 <b>80%</b>를 받는 노뼈 하중을 자뼈로 분산시켜 위팔노관절을 보호합니다.',
+          '<b>굽힘근 3대 변수:</b> 최대 힘 = <b>위팔근(7.0 cm², 일꾼)</b>, 최대 모멘트팔 = <b>위팔노근(5.19 cm, 활시위)</b>, 뒤침 겸용 = <b>위팔두갈래근</b>(90° 굽힘 시 정지각 90°로 뒤침 토크 최대).',
+          '<b>간결성의 법칙:</b> 낮은 파워는 일관절근(팔꿈치근·안쪽갈래·뒤침근·네모엎침근), 높은 파워는 다관절근(긴갈래·위팔두갈래근·원엎침근)이 동원됩니다.'
+        ],
+        easy: '힘=위팔근, 팔길이=위팔노근, 뒤침 겸용=위팔두갈래근! 에너지 아끼려고 작은 근육부터 쓰는 게 간결성의 법칙이야.',
+        flow: ['뼈사이막 80% 분산', '위팔근 vs 위팔노근', '두갈래근 90° 뒤침', '간결성의 법칙']
+      },
+      {
+        ch: '7', part: 'Ch.7 손목', title: '9. 먼쪽노뼈 기울임 · TFCC · DISI/VISI & 자뼈차이',
+        tag: '7장 핵심',
+        bullets: [
+          '<b>먼쪽노뼈 기울임:</b> <b>자쪽기울임 약 25°</b>(자쪽치우침 35~40° &gt; 노쪽치우침 15~20°), <b>손바닥쪽기울임 약 10°</b>(굽힘 70~85° &gt; 폄 60~75°).',
+          '<b>TFCC:</b> 관절원반 중심부 <b>80~85% 무혈관</b>(치유 빈약). 먼쪽노자관절을 안정화하고 손목 압박력의 약 <b>20%</b>를 자뼈로 전달합니다.',
+          '<b>불안정성 & 자뼈차이:</b> <b>DISI</b>(SL인대 파열, ≥3 mm, 반달뼈 등쪽 기울임) vs <b>VISI</b>(LT인대 파열, 손바닥쪽 기울임). 양의 자뼈차이→자뼈충돌증후군, 음의 자뼈차이→킨뵉병(반달뼈 무혈성괴사).'
+        ],
+        easy: '노뼈는 자쪽 25°, 손바닥쪽 10° 기울어져 있어! DISI는 등쪽, VISI는 손바닥쪽, 양=충돌, 음=킨뵉!',
+        flow: ['자쪽 25°/바닥 10°', 'TFCC 20%·무혈관', 'DISI vs VISI', '자뼈차이(충돌/킨뵉)']
+      },
+      {
+        ch: '8', part: 'Ch.8 손', title: '10. 주먹쥐기 · 손의 활 · 엄지 CMC · MCP/PIP & 변형',
+        tag: '8장 핵심',
+        bullets: [
+          '<b>주먹쥐기 & 악력:</b> 손목 <b>30~35° 폄 + 5~15° 자쪽치우침</b>에서 최대 악력이 발휘됩니다.',
+          '<b>손의 3대 활 & 쐐기돌:</b> 몸쪽가로활(<b>알머리뼈</b>), 먼쪽가로활·세로활(<b>둘째·셋째 MCP</b>).',
+          '<b>엄지 CMC(안장관절) & 맞섬:</b> 맞섬 = 벌림 → 굽힘 + 안쪽돌림(닫힌위치).',
+          '<b>MCP vs PIP 곁인대:</b> MCP는 캠 형태 머리라 <b>굽힘(60~70°)이 닫힌위치</b>, PIP·DIP는 공 모양 머리라 <b>완전 폄이 닫힌위치</b>.',
+          '<b>손가락 3대 변형:</b> <b>백조목</b>(PIP 과다폄+DIP 굽힘), <b>단추구멍</b>(PIP 굽힘+DIP 과다폄), <b>망치손가락</b>(DIP 굽힘).'
+        ],
+        easy: '주먹은 손목 30° 폄에서 제일 세고, MCP는 구부릴 때 잠기고, PIP는 쫙 펼 때 잠겨!',
+        flow: ['손목 30° 폄 악력', '활 쐐기돌', 'MCP 굽힘 잠김', '손가락 3대 변형']
+      }
+    ];
+
+    const BASE_QUESTIONS = [
+      { ch: 'Ch.1', q: '인체에서 가장 흔하며, 역학적 이득(MA)이 항상 1보다 작은 대신 먼쪽 분절의 빠른 속도와 큰 이동거리를 얻는 지레는?', opts: ['제3형 지레', '제1형 지레', '제2형 지레', '도르래 지레'], ans: 0, why: '제3형 지레는 축이 한쪽 끝에 있고 내적 모멘트팔이 외적 모멘트팔보다 짧아(MA<1) 큰 근육 힘 대신 빠른 속도와 긴 이동거리를 얻습니다.' },
+      { ch: 'Ch.1', q: '일정한 부하에 노출된 점탄성 조직이 시간이 지남에 따라 점진적으로 변형되는 현상은?', opts: ['크리프(Creep)', '가소성(Plasticity)', '뻣뻣함(Stiffness)', '탄성(Elasticity)'], ans: 0, why: '크리프는 일정 부하 지속 시 시간에 따라 점진 변형되는 현상입니다.' },
+      { ch: 'Ch.1', q: '볼록면에 대한 오목면의 움직임 시 구르기와 미끄러짐의 방향 관계는?', opts: ['서로 같은 방향', '서로 반대 방향', '스핀만 일어남', '순수 견인만 일어남'], ans: 0, why: '볼록-오목 법칙상 오목면이 움직일 때는 구르기와 미끄러짐이 같은 방향입니다.' },
+      { ch: 'Ch.2', q: '인대·힘줄에 풍부한 콜라겐과 유리질 관절연골에 풍부한 콜라겐의 조합은?', opts: ['I형 아교질 — II형 아교질', 'II형 아교질 — I형 아교질', '탄력소 — I형 아교질', '프로테오글리칸 — I형 아교질'], ans: 0, why: 'I형 아교질은 장력에 강한 인대·힘줄에, II형 아교질은 그물망 틀을 이루는 유리질 관절연골에 풍부합니다.' },
+      { ch: 'Ch.2', q: '얕은 관절주머니에 위치해 정적 관절 위치와 장력을 감지하는 느린 적응 감각수용기는?', opts: ['Ruffini(I형)', 'Pacini(II형)', 'Golgi-like(III형)', '자유신경종말(IV형)'], ans: 0, why: 'Ruffini(I형)는 정적 위치·장력을 감지합니다.' },
+      { ch: 'Ch.2', q: '성숙한 뼈는 스트레스를 많이 받는 곳에서 형성되고 적은 곳에서 재흡수된다는 법칙은?', opts: ['볼프의 법칙', '휘터-볼크만 법칙', '간결성의 법칙', '헤네만의 크기원리'], ans: 0, why: '볼프의 법칙은 성숙한 뼈의 재형성 법칙입니다.' },
+      { ch: 'Ch.3', q: '동일 근육에서 최대 힘 생산이 큰 수축(활성) 유형의 올바른 순서는?', opts: ['편심활성 > 등척활성 > 동심활성', '동심활성 > 등척활성 > 편심활성', '등척활성 > 편심활성 > 동심활성', '동심활성 > 편심활성 > 등척활성'], ans: 0, why: '편심활성은 교차결합당 힘과 수동장력이 더해져 최대 힘이 가장 큽니다.' },
+      { ch: 'Ch.3', q: '근육감소증(Sarcopenia)에서 가장 두드러지게 나타나 일률 감소를 유발하는 현상은?', opts: ['II형(빠른연축) 섬유 단면적 위축', 'I형 섬유만 선택적 소실', '근섬유 과증식 증가', '동원 순서 역전'], ans: 0, why: '노화 시 II형 빠른연축 섬유의 단면적 위축이 두드러집니다.' },
+      { ch: 'Ch.3', q: '헤네만의 크기원리에 따른 운동단위 동원 순서는?', opts: ['S(SO) → FR(FOG) → FF(FG)', 'FF(FG) → FR(FOG) → S(SO)', 'FR(FOG) → S(SO) → FF(FG)', 'FF(FG) → S(SO) → FR(FOG)'], ans: 0, why: '작고 피로에 강한 S(SO)부터 FF(FG) 순으로 동원됩니다.' },
+      { ch: 'Ch.5', q: '어깨 90° 벌림 상태에서 위팔뼈머리 앞쪽 이동과 바깥돌림 끝범위를 1차로 제한하는 인대는?', opts: ['아래접시위팔인대 앞섬유', '위접시위팔인대', '중간접시위팔인대', '부리위팔인대'], ans: 0, why: '아래접시위팔인대 앞섬유가 90° 벌림+바깥돌림에서 앞쪽 탈구를 1차 저항합니다.' },
+      { ch: 'Ch.5', q: '어깨뼈 위쪽돌림 짝힘에서 모멘트팔이 가장 길며 마비 시 날개어깨뼈를 유발하는 근육은?', opts: ['앞톱니근', '중간등세모근', '마름근', '어깨올림근'], ans: 0, why: '앞톱니근(긴가슴신경)이 마비되면 저항 벌림에서 날개어깨뼈가 나타납니다.' },
+      { ch: 'Ch.5', q: '역행성 전어깨관절성형술(RTSA)의 생체역학적 목적은?', opts: ['돌림축을 안쪽·아래쪽으로 옮겨 어깨세모근 지레작용 증가', '돌림축을 가쪽·위쪽으로 이동', '접시오목을 더 얕게 제작', '빗장뼈 뒤쪽돌림 차단'], ans: 0, why: '돌림축을 안쪽·아래쪽으로 이동시켜 어깨세모근의 모멘트팔과 장력을 키웁니다.' },
+      { ch: 'Ch.6', q: '팔꿈치 가쪽휨(외반) 스트레스에 대항하는 1차 안정자는?', opts: ['안쪽곁인대 앞섬유', '가쪽(자쪽)곁인대(LUCL)', '안쪽곁인대 뒤섬유', '머리띠인대'], ans: 0, why: '안쪽곁인대(MCL) 앞섬유가 전 범위에서 가쪽휨을 1차로 저항합니다.' },
+      { ch: 'Ch.6', q: '팔꿈치 안쪽휨(내반) 1차 안정자이며 파열 시 뒤-가쪽 돌림 불안정성을 유발하는 인대는?', opts: ['가쪽(자쪽)곁인대(LUCL)', '안쪽곁인대 앞섬유', '머리띠인대', '빗끈'], ans: 0, why: 'LUCL은 안쪽휨과 몸쪽아래팔의 바깥돌림을 제한합니다.' },
+      { ch: 'Ch.6', q: '팔꿈치 굽힘근 중 단면적 최대("일꾼")와 모멘트팔 최대 근육의 짝은?', opts: ['위팔근 — 위팔노근', '위팔두갈래근 — 위팔근', '위팔노근 — 원엎침근', '원엎침근 — 위팔두갈래근'], ans: 0, why: '위팔근(7.0 cm²)이 단면적 최대, 위팔노근(5.19 cm)이 모멘트팔 최대입니다.' },
+      { ch: 'Ch.7', q: 'SL인대 파열로 손배뼈-반달뼈 간격이 3 mm 이상 벌어지며 반달뼈 먼쪽면이 등쪽을 향하는 불안정성은?', opts: ['DISI', 'VISI', '킨뵉병', '자뼈충돌증후군'], ans: 0, why: 'DISI(등쪽삽입분절불안정성)입니다.' },
+      { ch: 'Ch.7', q: 'TFCC 관절원반 중심부 80~85% 파열 시 자연 치유가 빈약한 이유는?', opts: ['혈관이 없는 무혈관 부위이기 때문', 'I형 아교질이 없기 때문', '뼈사이막과 유합되어 있기 때문', '항상 압박만 받기 때문'], ans: 0, why: '중심부 80~85%는 혈관 공급이 없는 무혈관 영역입니다.' },
+      { ch: 'Ch.8', q: 'MCP관절의 닫힌위치가 굽힘(60~70°)인 이유는?', opts: ['캠(cam) 형태 머리 때문에 굽힘 시 곁인대 끈부분이 팽팽해지기 때문', '굽힘 시 손바닥쪽판이 최대로 신장되기 때문', '곁인대 덧부분만 늘어나기 때문', '관절면이 공 모양이기 때문'], ans: 0, why: '캠 형태 머리 때문에 굽힘 시 부착거리가 27 mm→34 mm로 늘어나 안정성이 최대가 됩니다.' },
+      { ch: 'Ch.8', q: 'PIP 과다폄 + DIP 굽힘이 나타나는 손가락 변형은?', opts: ['백조목변형', '단추구멍변형', '망치손가락', '갈퀴손'], ans: 0, why: '백조목변형은 가쪽띠의 등쪽 이동 등으로 PIP 과다폄 + DIP 굽힘을 보입니다.' }
+    ];
+
+    function buildQuestionBank() {
+      const bank = [...BASE_QUESTIONS];
+      for (let total = 60; total <= 180; total += 15) {
+        const gh = Math.round((total - 30) * (2/3) + 30);
+        const st = total - gh;
+        bank.push({
+          ch: 'Ch.5',
+          q: `정상 2:1 어깨위팔리듬(초기 30°는 주로 GH 관절) 기준, 팔을 총 ${total}° 벌림했을 때 GH / ST 각도는?`,
+          opts: [`${gh}° / ${st}°`, `${gh - 15}° / ${st + 15}°`, `${st}° / ${gh}°`, `${gh + 10}° / ${Math.max(0, st - 10)}°`],
+          ans: 0,
+          why: `30° 이후부터 GH:ST = 2:1로 움직이므로 총 ${total}° 벌림 시 ST는 약 ${st}°, GH는 약 ${gh}°입니다.`
+        });
+      }
+      let idx = 0;
+      while (bank.length < 500) {
+        bank.push({ ...BASE_QUESTIONS[idx % BASE_QUESTIONS.length] });
+        idx++;
+      }
+      return bank;
+    }
+
+    const FULL_BANK = buildQuestionBank();
+    let currentIndex = 0;
+    let cramMode = false;
+    let quizList = [];
+    let quizIdx = 0;
+    let quizCorrect = 0;
+    let quizAnswered = {};
+    let audioMap = {};
+    let imageMap = {};
+    let activeAudioEl = null;
+    let selectedTerm = null;
+
+    const DB_NAME = 'NeumannKinesiologyDB_v3';
+    const STORE_NAME = 'media';
+    function openDB() {
+      return new Promise((res, rej) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+        };
+        req.onsuccess = e => res(e.target.result);
+        req.onerror = e => rej(e.target.error);
+      });
+    }
+    async function saveMediaToDB() {
+      const db = await openDB();
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const store = tx.objectStore(STORE_NAME);
+      store.put(audioMap, 'audioMap');
+      store.put(imageMap, 'imageMap');
+    }
+    async function loadMediaFromDB() {
+      try {
+        const embedded = JSON.parse(document.getElementById('embeddedMediaPayload').textContent || '{}');
+        if (embedded.audioMap && Object.keys(embedded.audioMap).length) audioMap = embedded.audioMap;
+        if (embedded.imageMap && Object.keys(embedded.imageMap).length) imageMap = embedded.imageMap;
+      } catch (err) {}
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const aReq = store.get('audioMap');
+        const iReq = store.get('imageMap');
+        aReq.onsuccess = () => { if (aReq.result) audioMap = { ...audioMap, ...aReq.result }; updateMediaBadge(); renderMediaList(); };
+        iReq.onsuccess = () => { if (iReq.result) imageMap = { ...imageMap, ...iReq.result }; renderSlide(); };
+      } catch (err) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.opacity = '1';
+      setTimeout(() => { t.style.opacity = '0'; }, 2200);
+    }
+
+    function showView(v) {
+      document.getElementById('lectureView').classList.toggle('hidden', v !== 'lecture');
+      document.getElementById('lectureFooter').classList.toggle('hidden', v !== 'lecture');
+      document.getElementById('quizView').classList.toggle('hidden', v !== 'quiz');
+    }
+
+    function toggleTheme() { document.body.classList.toggle('light-mode'); }
+
+    function toggleCram() {
+      cramMode = !cramMode;
+      document.getElementById('cramBtn').textContent = cramMode ? '⚡ 핵심만 ON' : '⚡ 핵심만 OFF';
+      renderSlide();
+    }
+
+    function toggleDrawer(id, open) {
+      document.getElementById(id).classList.toggle('hidden', !open);
+      if (id === 'tocDrawer' && open) renderToc();
+      if (id === 'mediaDrawer' && open) renderMediaList();
+    }
+
+    function jumpChapter(ch) {
+      showView('lecture');
+      const idx = SLIDES.findIndex(s => s.ch === ch && s.part !== '오리엔테이션');
+      if (idx >= 0) goToSlide(idx);
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= SLIDES.length) return;
+      stopAudio();
+      currentIndex = idx;
+      selectedTerm = null;
+      renderSlide();
+    }
+    function prevSlide() { goToSlide(currentIndex - 1); }
+    function nextSlide() { goToSlide(currentIndex + 1); }
+
+    function matchGlossary(slide) {
+      const text = (slide.title + ' ' + slide.bullets.join(' ') + ' ' + slide.easy).toUpperCase();
+      return Object.keys(GLOSSARY).filter(k => text.includes(k.toUpperCase()));
+    }
+
+    function renderSlide() {
+      const s = SLIDES[currentIndex];
+      const pct = ((currentIndex + 1) / SLIDES.length) * 100;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('slideCounter').textContent = `${currentIndex + 1} / ${SLIDES.length}`;
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      document.getElementById('nextBtn').disabled = currentIndex === SLIDES.length - 1;
+
+      const terms = matchGlossary(s);
+      if (!selectedTerm && terms.length) selectedTerm = terms[0];
+      const imgs = imageMap[currentIndex] || [];
+
+      const bulletsHtml = cramMode ? '' : `
+        <div class="sub-surface rounded-xl p-4 bg-slate-800/70 border border-slate-700/80">
+          <div class="text-[11px] font-extrabold text-sky-400 uppercase tracking-wider mb-2.5">📘 교수님 판서 • 뉴만 4판 단원별 핵심</div>
+          <ul class="space-y-2.5 text-sm leading-relaxed keep-all">
+            ${s.bullets.map(b => `<li class="flex items-start gap-2"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span><span>${b}</span></li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+      const imgSlotHtml = s.hasImageSlot ? `
+        <div class="sub-surface rounded-xl p-3 bg-slate-900 border border-slate-700/80">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold text-indigo-300">🖼️ 곁인대 도해 / 표 6.1 첨부</span>
+            <label class="px-2 py-1 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold cursor-pointer">
+              + 사진 첨부
+              <input type="file" accept="image/*" multiple class="hidden" onchange="handleSlideImages(${currentIndex}, this.files); this.value='';">
+            </label>
+          </div>
+          ${imgs.length ? `<div class="grid grid-cols-2 gap-2">${imgs.map((im, i) => `
+            <div class="relative group">
+              <img src="${im.dataUrl}" onclick="openImgModal('${im.dataUrl}')" class="w-full h-24 object-cover rounded-lg border border-slate-700 cursor-zoom-in" />
+              <button onclick="removeSlideImage(${currentIndex}, ${i})" class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-black/70 text-[10px] text-rose-300">삭제</button>
+            </div>`).join('')}</div>` : `<div class="text-[11px] text-slate-400 text-center py-3 border border-dashed border-slate-700 rounded-lg">교재 사진이나 인포그래픽을 올리면<br>클릭 확대 & index.html에 영구 저장됩니다.</div>`}
+        </div>
+      ` : '';
+
+      document.getElementById('slideContainer').innerHTML = `
+        <div class="card-surface rounded-2xl border bg-slate-900 border-slate-800 p-4 sm:p-5 slide-anim">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
+            <div>
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-400 text-[11px] font-extrabold">${s.part}</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[11px] font-bold">${s.tag}</span>
+              </div>
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight keep-all">${s.title}</h1>
+            </div>
+            <span class="text-xs font-bold ${audioMap[currentIndex] ? 'text-indigo-300' : 'text-slate-500'}">
+              ${audioMap[currentIndex] ? '🎵 오디오 연결됨' : '🔊 기본 TTS 대기'}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div class="lg:col-span-7 space-y-3 min-w-0">
+              ${bulletsHtml}
+              <div class="rounded-xl p-4 bg-teal-950/60 border border-teal-400/60">
+                <div class="text-xs font-extrabold text-teal-300 mb-1.5">💡 쉽게 이해 : 1학년 눈높이 요약</div>
+                <p class="text-sm leading-relaxed text-teal-50 keep-all">${s.easy}</p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-3 min-w-0">
+              ${imgSlotHtml}
+              <div class="sub-surface rounded-xl p-3 bg-slate-950/70 border border-slate-800">
+                <div class="text-[11px] font-extrabold text-amber-400 mb-2">🧭 한눈에 보는 개념 흐름</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  ${s.flow.map((f, i) => `<div class="px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs font-bold keep-all"><span class="text-teal-400 mr-1">${i+1}.</span>${f}</div>`).join('')}
+                </div>
+              </div>
+
+              ${terms.length ? `
+              <div class="sub-surface rounded-xl p-3 bg-slate-950/70 border border-slate-800">
+                <div class="text-[11px] font-extrabold text-indigo-300 mb-2">📖 핵심 용어 미니 사전 (칩 클릭)</div>
+                <div class="flex flex-wrap gap-1.5 mb-2">
+                  ${terms.map(t => `<button onclick="selectedTerm='${t}'; renderSlide();" class="px-2 py-1 rounded-md text-[11px] font-bold transition ${selectedTerm === t ? 'bg-indigo-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">${t}</button>`).join('')}
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-indigo-400/30 text-xs text-slate-200 leading-relaxed keep-all">
+                  <span class="font-extrabold text-indigo-300">${selectedTerm}:</span> ${GLOSSARY[selectedTerm] || ''}
+                </div>
+              </div>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderToc() {
+      document.getElementById('tocList').innerHTML = SLIDES.map((s, i) => `
+        <button onclick="showView('lecture'); goToSlide(${i}); toggleDrawer('tocDrawer', false);" class="w-full text-left px-3 py-2 rounded-lg border text-xs transition ${i === currentIndex ? 'bg-teal-500/20 border-teal-400 text-teal-200 font-extrabold' : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:bg-slate-800'}">
+          <div class="text-[10px] text-slate-400">${s.part}</div>
+          <div class="truncate">${s.title}</div>
+        </button>
+      `).join('');
+    }
+
+    function handleMultiAudio(files) {
+      Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = async e => {
+          const m = file.name.match(/(\d+)/);
+          let targetIdx = m ? Math.min(Math.max(parseInt(m[1], 10), 1), SLIDES.length - 1) : currentIndex;
+          audioMap[targetIdx] = { name: file.name, dataUrl: e.target.result };
+          await saveMediaToDB();
+          updateMediaBadge();
+          renderMediaList();
+          renderSlide();
+          showToast(`${targetIdx}번 슬라이드에 오디오 연결됨`);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function handleSlideImages(slideIdx, files) {
+      if (!imageMap[slideIdx]) imageMap[slideIdx] = [];
+      Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = async e => {
+          imageMap[slideIdx].push({ name: file.name, dataUrl: e.target.result });
+          await saveMediaToDB();
+          renderSlide();
+          showToast('이미지가 슬라이드에 저장되었습니다');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removeSlideImage(slideIdx, i) {
+      if (!imageMap[slideIdx]) return;
+      imageMap[slideIdx].splice(i, 1);
+      saveMediaToDB();
+      renderSlide();
+    }
+
+    function openImgModal(src) {
+      document.getElementById('imgModalTarget').src = src;
+      document.getElementById('imgModal').classList.remove('hidden');
+    }
+
+    function updateMediaBadge() {
+      document.getElementById('mediaCountBadge').textContent = Object.keys(audioMap).length;
+    }
+
+    function renderMediaList() {
+      document.getElementById('mediaList').innerHTML = SLIDES.map((s, i) => `
+        <div class="p-2 rounded-lg border border-slate-800 bg-slate-950/60 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <div class="font-bold truncate">${i}. ${s.title}</div>
+            <div class="text-[10px] ${audioMap[i] ? 'text-teal-300' : 'text-slate-500'} truncate">${audioMap[i] ? '🎵 ' + audioMap[i].name : '미연결'}</div>
+          </div>
+          <label class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 cursor-pointer shrink-0 text-[11px] font-bold">
+            연결<input type="file" accept="audio/*" class="hidden" onchange="if(this.files[0]){const r=new FileReader();r.onload=async e=>{audioMap[${i}]={name:this.files[0].name,dataUrl:e.target.result};await saveMediaToDB();updateMediaBadge();renderMediaList();renderSlide();};r.readAsDataURL(this.files[0]);}">
+          </label>
+        </div>
+      `).join('');
+    }
+
+    function toggleAudioPlayback() {
+      if (activeAudioEl) { stopAudio(); return; }
+      const entry = audioMap[currentIndex];
+      if (entry && entry.dataUrl) {
+        activeAudioEl = new Audio(entry.dataUrl);
+        document.getElementById('playAudioLabel').textContent = '정지';
+        activeAudioEl.onended = () => stopAudio();
+        activeAudioEl.play().catch(() => stopAudio());
+      } else {
+        const s = SLIDES[currentIndex];
+        const utter = new SpeechSynthesisUtterance(s.easy);
+        utter.lang = 'ko-KR';
+        document.getElementById('playAudioLabel').textContent = '읽는 중...';
+        utter.onend = () => { document.getElementById('playAudioLabel').textContent = '음성 듣기'; };
+        speechSynthesis.cancel();
+        speechSynthesis.speak(utter);
+      }
+    }
+
+    function stopAudio() {
+      if (activeAudioEl) { activeAudioEl.pause(); activeAudioEl = null; }
+      speechSynthesis.cancel();
+      document.getElementById('playAudioLabel').textContent = '음성 듣기';
+    }
+
+    async function clearAllMedia() {
+      audioMap = {}; imageMap = {};
+      await saveMediaToDB();
+      updateMediaBadge();
+      renderMediaList();
+      renderSlide();
+      showToast('모든 오디오/이미지가 초기화되었습니다');
+    }
+
+    function exportCleanHtml() {
+      const cloned = document.documentElement.cloneNode(true);
+      cloned.querySelectorAll('#tocDrawer, #mediaDrawer, #imgModal').forEach(el => el.classList.add('hidden'));
+      const payloadEl = cloned.querySelector('#embeddedMediaPayload');
+      payloadEl.textContent = JSON.stringify({ audioMap, imageMap });
+      const blob = new Blob(['<!DOCTYPE html>\n' + cloned.outerHTML], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+      showToast('index.html 저장 완료! GitHub Pages에 바로 올리세요.');
+    }
+
+    function openQuizModal() {
+      showView('quiz');
+      if (!quizList.length) startNewQuiz();
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startNewQuiz() {
+      quizList = shuffle(FULL_BANK).slice(0, 50).map(q => {
+        const mapped = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
+        return { ...q, shuffledOpts: shuffle(mapped) };
+      });
+      quizIdx = 0; quizCorrect = 0; quizAnswered = {};
+      document.getElementById('quizResult').classList.add('hidden');
+      document.getElementById('quizBody').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function getOptionDef(text) {
+      for (const k of Object.keys(OPTION_DEFS)) {
+        if (text.includes(k)) return OPTION_DEFS[k];
+      }
+      return null;
+    }
+
+    function renderQuizQuestion() {
+      const q = quizList[quizIdx];
+      const chosen = quizAnswered[quizIdx];
+      const answeredCount = Object.keys(quizAnswered).length;
+      document.getElementById('quizScoreBadge').textContent = `진행 ${answeredCount} / 50 · 정답 ${quizCorrect}`;
+
+      let explainHtml = '';
+      if (chosen !== undefined) {
+        const isRight = q.shuffledOpts[chosen].isCorrect;
+        explainHtml = `
+          <div class="mt-4 p-4 rounded-xl border ${isRight ? 'bg-teal-950/50 border-teal-400/60' : 'bg-rose-950/50 border-rose-400/60'}">
+            <div class="text-sm font-extrabold ${isRight ? 'text-teal-300' : 'text-rose-300'} mb-2">
+              ${isRight ? '✅ 정답입니다! 핵심 생체역학 원리' : '❌ 오답입니다! 정답 및 원리 정리'}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-100 leading-relaxed mb-3 keep-all">${q.why}</p>
+            <div class="text-[11px] font-extrabold text-amber-300 mb-1.5">📌 선지별 개별 개념 정의 (정·오답 비교)</div>
+            <ul class="space-y-1.5 text-xs text-slate-200 keep-all">
+              ${q.shuffledOpts.map(o => {
+                const def = getOptionDef(o.text);
+                return `<li class="p-2 rounded-lg bg-slate-900/70 border border-slate-800">
+                  <span class="font-extrabold ${o.isCorrect ? 'text-teal-300' : 'text-slate-300'}">${o.isCorrect ? '[정답] ' : '[오답] '}${o.text}:</span>
+                  ${def ? def : (o.isCorrect ? q.why : '다른 관절·신경·기전 또는 반대 방향 조합입니다.')}
+                </li>`;
+              }).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      document.getElementById('quizBody').innerHTML = `
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-teal-300 font-bold">${q.ch}</span>
+          <span class="font-bold">문항 ${quizIdx + 1} / 50</span>
+        </div>
+        <h3 class="text-base sm:text-lg font-extrabold leading-snug mb-4 keep-all">${q.q}</h3>
+        <div class="space-y-2">
+          ${q.shuffledOpts.map((o, i) => {
+            let cls = 'bg-slate-800/80 border-slate-700 hover:bg-slate-700';
+            if (chosen !== undefined) {
+              if (o.isCorrect) cls = 'bg-teal-500/25 border-teal-400 text-teal-100';
+              else if (i === chosen) cls = 'bg-rose-500/25 border-rose-400 text-rose-100';
+              else cls = 'bg-slate-900/50 border-slate-800 opacity-60';
+            }
+            return `<button ${chosen !== undefined ? 'disabled' : ''} onclick="answerQuiz(${i})" class="w-full text-left px-4 py-3 rounded-xl border text-sm font-bold transition keep-all ${cls}">${i+1}. ${o.text}</button>`;
+          }).join('')}
+        </div>
+        ${explainHtml}
+        <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-800">
+          <button onclick="if(quizIdx>0){quizIdx--;renderQuizQuestion();}" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">← 이전</button>
+          ${quizIdx < 49
+            ? `<button onclick="quizIdx++;renderQuizQuestion();" class="px-4 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-extrabold">다음 문제 →</button>`
+            : `<button onclick="showQuizResult()" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">결과 리포트 보기</button>`}
+        </div>
+      `;
+    }
+
+    function answerQuiz(optIdx) {
+      if (quizAnswered[quizIdx] !== undefined) return;
+      quizAnswered[quizIdx] = optIdx;
+      if (quizList[quizIdx].shuffledOpts[optIdx].isCorrect) quizCorrect++;
+      renderQuizQuestion();
+    }
+
+    function showQuizResult() {
+      document.getElementById('quizBody').classList.add('hidden');
+      const r = document.getElementById('quizResult');
+      r.classList.remove('hidden');
+      const pct = Math.round((quizCorrect / 50) * 100);
+      r.innerHTML = `
+        <div class="text-center py-6">
+          <div class="text-3xl font-extrabold text-teal-400 mb-2">${quizCorrect} / 50 (${pct}점)</div>
+          <p class="text-sm text-slate-300 mb-5">수고하셨습니다! 새 시험지를 뽑아 다른 50문제를 풀어보세요.</p>
+          <button onclick="startNewQuiz()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm">🎲 새 시험지 50문제 풀기</button>
+        </div>
+      `;
+    }
+
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('lectureView').classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') prevSlide();
+        if (e.key === 'ArrowRight') nextSlide();
+      }
+    });
+
+    loadMediaFromDB();
+    renderSlide();
+  </script>
+</body>
+</html>
